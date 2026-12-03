@@ -1,0 +1,41 @@
+---
+title: "Serie01-Git"
+author: "Alix POYET"
+format: 
+  html:
+    embed-ressources: true
+    
+date: last-modified
+date-format: DD/MM/YYYY
+toc: true 
+number-sections: true
+
+code-fold: true 
+---
+
+```{r}
+print("Hello, word")
+```
+# Load the libraries
+```{r}
+#|message: FALSE 
+library(tidyverse)
+library(ggplot2)
+```
+
+# Load the data
+```{r}
+prepost = read.csv("data/PrePost.csv", stringsAsFactors = TRUE)
+summary(prepost)
+
+prepost$time <- factor(prepost$time, levels=rev(levels(prepost$time)))
+
+```
+
+# Create a boxplot
+```{r}
+# create a boxplot of perf as function of time
+ggplot(prepost, aes(x=time, y=perf))+
+  geom_boxplot()
+```
+
